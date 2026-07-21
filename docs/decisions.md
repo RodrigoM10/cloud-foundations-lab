@@ -109,6 +109,7 @@ Tradeoff: dos buckets en lugar de uno. A favor: separación clara de intención,
 escalable a futuras clases (Analytics consume directo desde la lake).
 
 Resultado: course-data-lake con versioning + BPA + SSE + bucket policy desde el día 1.
+
 ### 008 - VPC endpoint en lugar de NAT para tráfico a S3 (LAB 7)
 
 Decision: usar VPC endpoint Gateway para que la subred privada llegue a S3,
@@ -123,6 +124,7 @@ que sumar PrivateLink (Interface endpoints, $/hora por endpoint).
 
 Resultado: VPC endpoint para S3, sin NAT. Si después necesitamos egress
 genuino (apt-get, pip install, APIs externas) sumamos NAT con costo conocido.
+
 ### 009 — Postgres en docker para dev, RDS en prod
 
 Decision: usar docker postgres del compose para desarrollo local y RDS managed
@@ -139,9 +141,7 @@ puntuales (extensiones no soportadas, control de SO) — no es el caso.
 Resultado: dev=docker, prod=RDS. Si en algún momento aparece un requerimiento
 que requiera control del SO, se reconsidera postgres-on-EC2 con el costo
 operativo explícito.
-```
 
-```
 ### 010 — Credencial en Secrets Manager, nunca en el código
 
 Decision: la password se guarda en Secrets Manager. La app la lee en runtime
@@ -154,3 +154,22 @@ auditado en CloudTrail, control vía IAM.
 
 Resultado: app/db en Secrets Manager. Mismo código de conexión para las 3 opciones
 (postgres-EC2, docker, RDS) — solo cambia el host del secret.
+
+### 011 — IaC declarativa con OpenTofu en lugar de scripts de AWS CLI
+
+Decision: usar OpenTofu (HCL declarativo) para la infra en lugar de scripts
+imperativos con aws CLI o boto3.
+
+Contexto: scripts imperativos requieren manejar idempotencia a mano,
+ordenar las llamadas, y no muestran el diff antes de aplicar. IaC declarativa
+hace eso por nosotros.
+
+Alternativas: Terraform (mismo HCL, licencia BSL desde 2023),
+CloudFormation (AWS-only, YAML), AWS CDK (programación), Pulumi.
+
+Tradeoff: hay que aprender HCL y el modelo de state. A favor: diff
+antes de aplicar (revisable en PR), destroy/apply idempotente, portabilidad
+entre clouds (provider para AWS/GCP/Azure).
+
+Resultado: iac/ en HCL, ejecutable con tofu o terraform indistinto.
+Backend local en este lab; remoto (S3 + lock) en el proyecto final.
