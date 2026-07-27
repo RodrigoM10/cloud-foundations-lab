@@ -52,11 +52,11 @@
       "notes": "500k requests PUT/COPY/POST/LIST (S3 Standard tier)"
     },
     {
-      "name": "nat-gateway",
+      "name": "VPC endpoint (S3)",
       "type": "network",
       "unit": "hs",
       "monthly_usage": 730,
-      "unit_price": 0.045,
+      "unit_price": 0.01,
       "sp_eligible": false,
       "spot_eligible": false,
       "notes": "⚠️ NAT Gateway: uno de los recursos olvidados más caros. Alternativa: VPC endpoints (lab 07)"
