@@ -127,8 +127,8 @@ def main() -> int:
     )
     parser.add_argument("--budget", type=float, default=20.0,
                         help="Presupuesto mensual USD (default 20)")
-    parser.add_argument("--services", default="service.production.json",
-                        help="Path al JSON de servicios (default: finops/service.production.json al lado de este script)")
+    parser.add_argument("--services", default="services.json",
+                        help="Path al JSON de servicios (default: finops/services.json al lado de este script)")
     args = parser.parse_args()
 
     services_path = Path(args.services)
