@@ -83,10 +83,10 @@ Corré `python3 pricing.py` sobre el ejemplo tal como viene y respondé:
 - `data-egress`: 150 GB
 - Agregar un `alb`: 730 hs * $0.0225/hs + 1 LCU/mes * $0.008/LCU-hs
 
-**Q11.** ¿Qué budget mínimo necesitás para prod? On-Demand ($89.66), Optimizado ($85.92)
+**Q11.** ¿Qué budget mínimo necesitás para prod? 
+> On-Demand ($89.66), Optimizado ($85.92)
 **Q12.** ¿Cuánto más caro es prod vs dev? Xn/veces
-Si tomo el ejemplo original Optimizado: $85.92 / $32.65 = 2.6 veces más caro).
-Si tomo ejemplo de desafio 2 (opcion B): $85.92 / $18.00 = 4.7 veces más caro.
+> Si tomo el ejemplo original Optimizado: $85.92 / $32.65 = 2.6 veces más caro). Si tomo ejemplo de desafio 2 (opcion B): $85.92 / $18.00 = 4.7 veces más caro.
 ---
 
 ## Tu proyecto real
